@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Akshita ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("cat.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.25);
+    z-index:-1;
+}
+
+#proposal,
+#question2,
+#question3,
+#final{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:clamp(2.2rem,5vw,4rem);
+    text-shadow:0 0 15px rgba(0,0,0,0.8);
+    margin-bottom:40px;
+    padding:0 20px;
+}
+
+.btn{
+    width:130px;
+    height:60px;
+    border:none;
+    border-radius:50px;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+.noBtn{
+    background:#ff4d6d;
+    color:white;
+    position:relative;
+}
+
+.heart{
+    position:fixed;
+    pointer-events:none;
+    z-index:999;
+    animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="proposal">
+    <h1>DO YOU LOVE ME :3</h1>
+
+    <button class="btn yesBtn">Yes</button>
+    <button class="btn noBtn">No</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="question2" style="display:none;">
+    <h1>YOU REALLY LOVE ME RIGHT? ❤️</h1>
+
+    <button class="btn yesBtn">Yes</button>
+    <button class="btn noBtn">No</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="question3" style="display:none;">
+    <h1>I KNEW YOU WOULD TYPE YESSS 😎</h1>
+
+    <button class="btn yesBtn">Yes</button>
+    <button class="btn noBtn">No</button>
+</div>
+
+<!-- Final Screen -->
+<div id="final" style="display:none;">
+    <h1>YOU ARE STUCK WITH ME NOWW ❤️</h1>
+</div>
+
+<script>
+
+const screens = [
+    document.getElementById("proposal"),
+    document.getElementById("question2"),
+    document.getElementById("question3"),
+    document.getElementById("final")
+];
+
+let currentScreen = 0;
+
+/* Make all NO buttons run away */
+
+document.querySelectorAll(".noBtn").forEach(btn => {
+
+    function moveButton(){
+
+        const maxX =
+            window.innerWidth -
+            btn.offsetWidth;
+
+        const maxY =
+            window.innerHeight -
+            btn.offsetHeight;
+
+        btn.style.position = "fixed";
+
+        btn.style.left =
+            Math.random() * maxX + "px";
+
+        btn.style.top =
+            Math.random() * maxY + "px";
+    }
+
+    btn.addEventListener(
+        "mouseenter",
+        moveButton
+    );
+
+    btn.addEventListener(
+        "touchstart",
+        (e)=>{
+            e.preventDefault();
+            moveButton();
+        }
+    );
+
+});
+
+/* Handle YES buttons */
+
+document.querySelectorAll(".yesBtn").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        screens[currentScreen].style.display = "none";
+
+        currentScreen++;
+
+        if(currentScreen < screens.length){
+
+            screens[currentScreen].style.display = "block";
+        }
+
+    });
+
+});
+
+/* Floating hearts on final screen */
+
+setInterval(() => {
+
+    if(currentScreen !== 3){
+        return;
+    }
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() *
+        window.innerWidth + "px";
+
+    heart.style.top =
+        window.innerHeight + "px";
+
+    heart.style.fontSize =
+        (20 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 4000);
+
+}, 250);
+
+</script>
+
+</body>
+</html>
